@@ -1,0 +1,6 @@
+{
+  "name": "ProofStack AI",
+  "description": "ATS-Bypass & Proof-of-Work Career Studio. Engineer quantified resumes, 48-hour proof-of-work project blueprints, cold outreach scripts, and interview simulators.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

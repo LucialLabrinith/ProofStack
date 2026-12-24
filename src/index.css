@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --spring-curve: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  html {
+    font-family: var(--font-body);
+    background-color: #07080d;
+    color: #f4f1ea;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Slow-drifting spatial obsidian + terracotta / gold / teal aurora orbs */
+@keyframes auroraDriftOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(5vw, 4vh, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-4vw, 6vh, 0) scale(0.95);
+  }
+}
+
+@keyframes auroraDriftTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-6vw, -4vh, 0) scale(1.09);
+  }
+  66% {
+    transform: translate3d(4vw, -3vh, 0) scale(0.93);
+  }
+}
+
+@keyframes auroraDriftThree {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -5vh, 0) scale(1.06);
+  }
+}
+
+@keyframes tabPanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes springPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.aurora-orb-1 {
+  animation: auroraDriftOne 28s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  animation: auroraDriftTwo 34s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  animation: auroraDriftThree 24s ease-in-out infinite;
+}
+
+.spring-transition {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-panel-enter {
+  animation: tabPanelEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.modal-spring-enter {
+  animation: springPop 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Specular frosted obsidian glass panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.038);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border-top: 1px solid rgba(255, 245, 235, 0.16);
+  border-left: 1px solid rgba(255, 245, 235, 0.13);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 0 rgba(255, 245, 235, 0.08);
+}
+
+.glass-surface-subtle {
+  background: rgba(255, 255, 255, 0.026);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(7, 8, 13, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(224, 122, 95, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(224, 122, 95, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-orb-1,
+  .aurora-orb-2,
+  .aurora-orb-3,
+  .tab-panel-enter,
+  .modal-spring-enter {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  @page {
+    margin: 16mm;
+  }
+}
